@@ -1,68 +1,32 @@
-import { Button, Icon, Layout } from "@stellar/design-system";
-import "./App.module.css";
-import ConnectAccount from "./components/ConnectAccount.tsx";
-import { Routes, Route, Outlet, NavLink } from "react-router-dom";
-import Home from "./pages/Home";
-import Debugger from "./pages/Debugger.tsx";
+import { useState } from 'react';
+import ConnectButton from './components/ConnectButton';
+import CreateRuleForm from './components/CreateRuleForm';
+import ExecuteRule from './components/ExecuteRule';
 
-const AppLayout: React.FC = () => (
-  <main>
-    <Layout.Header
-      projectId="My App"
-      projectTitle="My App"
-      contentRight={
-        <>
-          <nav>
-            <NavLink
-              to="/debug"
-              style={{
-                textDecoration: "none",
-              }}
-            >
-              {({ isActive }) => (
-                <Button
-                  variant="tertiary"
-                  size="md"
-                  onClick={() => (window.location.href = "/debug")}
-                  disabled={isActive}
-                >
-                  <Icon.Code02 size="md" />
-                  Debugger
-                </Button>
-              )}
-            </NavLink>
-          </nav>
-          <ConnectAccount />
-        </>
-      }
-    />
-    <Outlet />
-    <Layout.Footer>
-      <span>
-        © {new Date().getFullYear()} My App. Licensed under the{" "}
-        <a
-          href="http://www.apache.org/licenses/LICENSE-2.0"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Apache License, Version 2.0
-        </a>
-        .
-      </span>
-    </Layout.Footer>
-  </main>
-);
+export default function App() {
+  const [owner, setOwner] = useState<string | null>(null);
 
-function App() {
   return (
-    <Routes>
-      <Route element={<AppLayout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/debug" element={<Debugger />} />
-        <Route path="/debug/:contractName" element={<Debugger />} />
-      </Route>
-    </Routes>
+    <div className='max-w-3xl mx-auto p-6 space-y-6'>
+      <h1 className='text-2xl font-bold'>Stellar Automations Studio (MVP)</h1>
+      <ConnectButton onConnected={(a) => setOwner(a)} />
+      {owner ? (
+        <div className='space-y-6'>
+          <section className='border p-4 rounded'>
+            <h2 className='font-semibold mb-2'>Create Flow</h2>
+            <CreateRuleForm owner={owner} />
+          </section>
+          <section className='border p-4 rounded'>
+            <h2 className='font-semibold mb-2'>Run Flow</h2>
+            <ExecuteRule owner={owner} />
+            <p className='text-xs text-gray-600 mt-2'>
+              MVP note: Only the owner executes, which authorizes token transfers.
+            </p>
+          </section>
+        </div>
+      ) : (
+        <p>Connect your wallet to continue.</p>
+      )}
+    </div>
   );
 }
-
-export default App;

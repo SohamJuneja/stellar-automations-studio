@@ -1,3 +1,10 @@
-import * as contract from '../../packages/automation-hub/dist/index';
-export * from '../../packages/automation-hub/dist/index';
-export default contract;
+import * as Client from 'automation_hub';
+import { rpcUrl } from './util';
+
+export default new Client.Client({
+  networkPassphrase: 'Test SDF Network ; September 2015',
+  contractId: 'CA5ALHOZYCWKJ6SXPASMLLIQEKOISEKOOM3NPDORH5K4YOUZNQ6ZZIVE',
+  rpcUrl,
+  allowHttp: true,
+  publicKey: undefined,
+});

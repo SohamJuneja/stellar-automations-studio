@@ -1,0 +1,23 @@
+[development]
+network.name = "testnet"
+network.rpc-url = "https://soroban-testnet.stellar.org"
+network.network-passphrase = "Test SDF Network ; September 2015"
+accounts = ["alice"]
+
+[testing]
+network.name = "testnet"
+network.rpc-url = "https://soroban-testnet.stellar.org"
+network.network-passphrase = "Test SDF Network ; September 2015"
+accounts = ["alice"]
+
+[staging]
+network.name = "testnet"
+network.rpc-url = "https://soroban-testnet.stellar.org"
+network.network-passphrase = "Test SDF Network ; September 2015"
+accounts = ["alice"]
+
+[production]
+network.name = "mainnet"
+network.rpc-url = "https://soroban-rpc.stellar.org"
+network.network-passphrase = "Public Global Stellar Network ; September 2015"
+accounts = ["alice"]
